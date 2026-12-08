@@ -55,6 +55,21 @@ document.querySelectorAll("[data-decor]").forEach((el) => {
 });
 // Webflow does not allow style attributes, so per-element CSS variables arrive as data-vars
 document.querySelectorAll("[data-vars]").forEach((el) => (el.style.cssText += el.dataset.vars));
+// Webflow turns <button> into a link; restore real buttons so a click never jumps to the top
+document.querySelectorAll('a[type="button"]').forEach((a) => {
+  const b = document.createElement("button");
+  for (const { name, value } of a.attributes) if (name !== "href") b.setAttribute(name, value);
+  b.append(...a.childNodes);
+  a.replaceWith(b);
+});
+// a picture not yet chosen in Webflow falls back to the original; a chosen asset wins
+document.querySelectorAll("img[data-fallback]").forEach((img) => {
+  const src = img.getAttribute("src");
+  if (src && !src.includes("placeholder") && !/^[\w-]+\.(jpg|svg)$/.test(src)) return;
+  img.removeAttribute("srcset");
+  img.loading = "eager";
+  img.src = url("../" + img.dataset.fallback);
+});
 // slider thumbnails follow the slide images set in Webflow
 const slides = document.querySelectorAll(".work__slide img");
 document.querySelectorAll(".work__thumb img").forEach((img, i) => slides[i] && (img.src = slides[i].currentSrc || slides[i].src));
