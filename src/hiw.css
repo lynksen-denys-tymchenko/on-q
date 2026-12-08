@@ -28,8 +28,8 @@
 .hiw-vis { position: absolute; left: 50%; top: 50%; width: 40rem; height: 30rem; transform: translate(-50%, -50%) scale(var(--fit, 1)); }
 .hiw-vis__in { position: absolute; inset: 0; }
 .hiw-vis img, .hiw-vis i { position: absolute; display: block; max-width: none; }
-.hiw-lb { position: absolute; left: var(--x); top: var(--y); white-space: nowrap; }
-.hiw-lb.is-mid { transform: translate(-50%, -50%); }
+.hiw-vis [data-vars] { position: absolute; left: var(--x); top: var(--y); white-space: nowrap; transform: translate(-50%, -50%); }
+.hiw-vis .hiw-l40ink, .hiw-vis .hiw-ltag, .hiw-vis .hiw-ltagred { transform: none; }
 .hiw-v1__liquid { left: 4.125rem; top: 4.75rem; width: 31.75rem; height: 18rem; }
 .hiw-v1__lasso { left: 8.4rem; top: 13.94rem; width: 23.19rem; height: 10.99rem; }
 .hiw-vis--2 { width: 45.25rem; height: 21rem; }
