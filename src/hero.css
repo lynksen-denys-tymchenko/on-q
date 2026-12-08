@@ -1,0 +1,67 @@
+/* =========================================================================
+   01 · HERO  (Figma 295:9242 — two-line title, one-line strapline)
+   ========================================================================= */
+.hero {
+  position: fixed; inset: 0; z-index: 3; pointer-events: none;
+}
+/* Figma "fade bottom" now lives in the film shader (main.js) so it never pops
+   and never cuts the guide lines */
+.hero__head {
+  position: absolute; left: 50%; top: 10.25rem;          /* y 164 */
+  width: 44.625rem; transform: translateX(-50%);          /* w 714 */
+}
+.hero__title { text-align: center; }
+.hero__line { display: block; }
+.hero__star {
+  position: absolute; left: 0.625rem; top: -2.4375rem;    /* x 373, y 125 */
+  width: 3.4375rem; height: 3.625rem;                     /* 55 × 58 */
+}
+.hero__title .ul__mark {                                  /* "Marker / Underline 04 — Wave": x 830 y 292, 246 × 27 */
+  left: -0.03em; top: 0.602em; width: 2.733em; height: 0.3em;
+}
+.hero__sub {                                              /* "Video-led GTM partner for B2B tech" — Switzer 16 / 1.4 */
+  position: absolute; left: 50%; bottom: 1.25rem; transform: translateX(-50%);
+  width: 28.8125rem; text-align: center; color: var(--text-primary); margin: 0;
+  font-family: var(--font-body); font-weight: 400; font-size: 1rem; line-height: 1.4; letter-spacing: -0.01em;
+}
+.hero__side { position: absolute; bottom: 1.25rem; color: var(--text-secondary); margin: 0; }
+.hero__side--l { left: 1.25rem; }
+.hero__side--r { right: 1.25rem; }
+
+/* hidden until the preloader hands over (JS reveals it) */
+.hero { visibility: hidden; }
+.hero.is-in { visibility: visible; }
+
+/* =========================================================================
+   03 · PROOF  (Figma 202:5472 — into darkness → proof cards)
+   ========================================================================= */
+.proof {
+  position: relative; z-index: 5;
+  background: transparent;     /* rides over the closing gradient; page bg + marker show through */
+  padding: 6.25rem 0 6rem;                                /* statement at y 100 */
+  overflow: hidden;
+}
+/* guides: one fixed layer for the whole site (style.css .guides) shows through */
+.proof__guides { display: none; }
+
+.proof__statement {
+  --st-k: 1.2;                                              /* size × Figma (controls: Statement → Size) */
+  position: relative; width: calc(58.125rem * var(--st-k)); margin: 0 auto;   /* w 930 */
+  font-size: calc(5rem * var(--st-k));
+  text-align: center;
+}
+/* the same grey as --text-dim over the page bg, but OPAQUE: the gooey filter
+   thresholds alpha, which would turn a translucent grey letter bright */
+.proof__statement .char { color: #53504c; transition: color 0.35s ease; }
+.proof__statement .char.is-on { color: var(--text-primary); }
+.proof__statement .char.is-hot { color: var(--accent); transition-duration: 0.08s; }
+/* brand "stretch": the letter at the fill front widens and pushes its
+   neighbours apart (js/sections.js stretchTick — per-letter scaleX + the rest
+   of the line slides aside). Thunder has no width axis, so it's done in code.
+   Roll back by removing [data-stretch] from #statement. */
+.proof__statement[data-stretch] .char { transform-origin: 50% 80%; will-change: transform; }
+/* Figma: x 767 (centre + 47), y 340 → 240 below the statement top, 285 × 33 (× size) */
+.ul__mark--quote {
+  left: calc(50% + 2.9375rem * var(--st-k, 1)); top: calc(15rem * var(--st-k, 1));
+  width: calc(17.8125rem * var(--st-k, 1)); height: calc(2.0625rem * var(--st-k, 1));
+}
