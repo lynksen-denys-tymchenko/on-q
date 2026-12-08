@@ -8,6 +8,11 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+/* webflow-reset: undo Webflow's element defaults so the section styles apply as designed */
+body { font-size: 1rem; line-height: normal; }
+h1, h2, h3 { margin: 0; font-size: inherit; line-height: inherit; font-weight: inherit; }
+p, ul, ol, li, figure { margin: 0; padding: 0; }
+img { max-width: none; vertical-align: baseline; }
 html { background: var(--bg); }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -156,53 +161,6 @@ body.g-no-sides .guides, body.g-no-mid .guides-mid { opacity: 0; transition-dura
 
 html { font-size: calc(100vw / 90); }            /* 1440 → 16px */
 @media (max-width: 760px) { html { font-size: calc(100vw / 40); } }
-
-/* ---------- type scale (Figma → rem) ---------- */
-.t-display, .t-display-md, .t-display-lg {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-variation-settings: "wght" 800, "CNTR" 0;
-  text-transform: uppercase;
-  color: var(--text-primary);
-  margin: 0;
-}
-.t-display    { font-size: 5.625rem; line-height: 0.82; }   /* H1 90 */
-.t-display-md { font-size: 5rem;     line-height: 0.82; }   /* H2 80 */
-.t-display-lg { font-size: 6rem;     line-height: 0.8;  }   /* stat 96 */
-
-.t-body-xl { font-family: var(--font-body); font-weight: 400; font-size: 1.25rem;  line-height: 1.15; letter-spacing: -0.03em; }
-.t-body-lg { font-family: var(--font-body); font-weight: 500; font-size: 1.125rem; line-height: 1.12; letter-spacing: -0.05em; }
-.t-mono-sm { font-family: var(--font-mono); font-weight: 400; font-size: 0.875rem; line-height: 1.5;  letter-spacing: 0.02em; text-transform: uppercase; }
-.t-mono-xs { font-family: var(--font-mono); font-weight: 400; font-size: 0.6875rem; line-height: 1.6; letter-spacing: 0.06em; text-transform: uppercase; }
-
-.sr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-
-/* inline SVG holders keep the vector; the box sets the size */
-[data-svg] { display: block; }
-[data-svg] > svg { display: block; width: 100%; height: 100%; overflow: visible; }
-
-/* marker underline attached to a word */
-.ul { position: relative; display: inline-block; line-height: 0.82; }
-.ul__mark { position: absolute; pointer-events: none; }
-
-/* SplitText line masks */
-.line-mask { overflow: clip; overflow-clip-margin: 0.08em; }
-
-/* LIQUID title reveal (js/sections.js titleIn): a soft gradient front sweeps
-   the line (mask), the gooey filter on the wrapper turns that soft front into
-   a dripping liquid edge. The padding gives the mask room for ascenders and
-   the underline; the negative margin keeps the layout unchanged. */
-.line-mask.liq-wrap { overflow: visible; }
-/* the liquid line's padding/negative margin must not collapse through the
-   wrapper (that pushed every line ~0.3em down while revealing → "drop") */
-.line-mask { display: flow-root !important; }
-.liq-line {
-  --lp: 0%;
-  padding-block: 0.3em; margin-block: -0.3em;
-  -webkit-mask-image: linear-gradient(var(--liq-to, to bottom), #000 calc(var(--lp) - var(--liq-soft, 40%)), transparent var(--lp));
-          mask-image: linear-gradient(var(--liq-to, to bottom), #000 calc(var(--lp) - var(--liq-soft, 40%)), transparent var(--lp));
-}
-
 
 /* =========================================================================
    v26 RIBBON ENDING (js/ribbon.js) — star pins + the orange line, screen overlay

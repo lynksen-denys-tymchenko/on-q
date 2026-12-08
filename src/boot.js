@@ -13,6 +13,7 @@ addEventListener("resize", setRem);
 
 const css = Promise.all([
   load("link", { rel: "stylesheet", href: url("scene.css") }),
+  load("link", { rel: "stylesheet", href: url("sections.css") }),
   load("link", { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" }),
 ]);
 
@@ -47,6 +48,16 @@ document.body.insertAdjacentHTML("afterbegin", `
 <div class="loader" id="loader"><span>Loading film…</span></div>`);
 if (!document.getElementById("track")) add("div", { id: "track", className: "track" }, document.body);
 
-// hero first, so it is listening before the film announces it has landed
-await import(url("hero.js"));
+// decorative pieces go in before the scripts that measure them
+const { default: decor } = await import(url("decor.js"));
+document.querySelectorAll("[data-decor]").forEach((el) => {
+  el.outerHTML = decor[el.dataset.decor].replaceAll("{{base}}", url("../"));
+});
+// Webflow does not allow style attributes, so per-element CSS variables arrive as data-vars
+document.querySelectorAll("[data-vars]").forEach((el) => (el.style.cssText += el.dataset.vars));
+// slider thumbnails follow the slide images set in Webflow
+const slides = document.querySelectorAll(".work__slide img");
+document.querySelectorAll(".work__thumb img").forEach((img, i) => slides[i] && (img.src = slides[i].currentSrc || slides[i].src));
+
 await import(url("main.js"));
+await import(url("sections.js"));
