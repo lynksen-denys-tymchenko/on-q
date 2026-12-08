@@ -461,7 +461,7 @@ function prepHero() {
 let heroTl = null;
 let heroShown = false;
 function heroIn() {
-  if (heroShown) return;
+  if (heroShown || !hero) return;
   heroShown = true;
   hero.classList.add("is-in");
   heroTl && heroTl.kill();
@@ -479,6 +479,7 @@ function heroIn() {
   if (REDUCED) heroTl.progress(1);
 }
 function heroOut(instant) {
+  if (!hero) return;
   if (!heroShown && !instant) return;
   heroShown = false;
   heroTl && heroTl.kill();
@@ -3445,9 +3446,28 @@ function prepGuides() {
   });
 }
 
+// inner pages: any [data-title] gets the house liquid reveal on its lines; marked doodles twitch
+function prepPage() {
+  document.querySelectorAll("[data-title]").forEach((title) => {
+    const lines = [...title.querySelectorAll(":scope > .hiw-line")];
+    if (!lines.length) return;
+    lines.forEach((line) => {
+      const mask = document.createElement("span");
+      mask.className = "line-mask";
+      mask.style.display = "block";
+      line.parentNode.insertBefore(mask, line);
+      mask.appendChild(line);
+    });
+    const g = titleGroup(lines);
+    titleSet(g, false);
+    replayable(title, "top 85%", () => titleIn(g), () => titleSet(g, false));
+  });
+  document.querySelectorAll('[data-boil="always"]').forEach((el) => boil(el, true));
+}
+
 // ---------------------------------------------------------------------------
 async function init() {
-  hero.classList.remove("is-in");
+  hero && hero.classList.remove("is-in");
   try {
     await Promise.all([
       document.fonts.load('800 5rem "Thunder"'),
@@ -3459,7 +3479,7 @@ async function init() {
   buildDry();
   applyIconWarp();
   // a section that is missing or renamed in Webflow must not take the others down
-  [prepHero, prepStatement, prepStats, prepScribbles, buildLogos, prepLogosEntry, prepFilm, prepBlinks, prepGap, prepLoop, prepWork, prepOne, prepServices, prepGuarantee, prepFooter, prepGuides, prepNav, prepCursor, prepDoodles, buildCarPath].forEach((fn) => { try { fn(); } catch (e) { console.warn("ON-Q " + fn.name + " skipped:", e.message); } });
+  [prepHero, prepStatement, prepStats, prepScribbles, buildLogos, prepLogosEntry, prepFilm, prepBlinks, prepGap, prepLoop, prepWork, prepOne, prepServices, prepGuarantee, prepFooter, prepPage, prepGuides, prepNav, prepCursor, prepDoodles, buildCarPath].forEach((fn) => { try { fn(); } catch (e) { console.warn("ON-Q " + fn.name + " skipped:", e.message); } });
   window.addEventListener("resize", () => { clearTimeout(buildCarPath._t); buildCarPath._t = setTimeout(buildCarPath, 200); });
   const setLine = () => document.documentElement.style.setProperty("--car-line", `${opt("carLine")}px`);
   setLine(); window.addEventListener("onq:carline", setLine); window.addEventListener("onq:param", setLine);

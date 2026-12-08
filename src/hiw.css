@@ -1,0 +1,100 @@
+/* How it works: positions and states that Webflow's Style panel cannot express */
+.hiw-line { display: block; }
+.hiw-reel { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hiw-reel img { position: absolute; display: block; max-width: none; }
+.hiw-reel__body { left: 3.75rem; top: 32.625rem; width: 82.5rem; height: 82.5rem; }
+.hiw-reel__ruler, .hiw-reel__spokes { left: 0; top: -9.25rem; width: 90rem; height: 68.75rem; }
+.hiw-reel__ruler { transform-origin: 45rem 83.125rem; }
+.hiw-reel__hole { width: 18.75rem; height: 18.75rem; }
+.hiw-reel__hole--l { left: 8.28rem; top: 55.62rem; }
+.hiw-reel__hole--r { left: 62.97rem; top: 55.62rem; }
+.hiw-reel__hole--on { left: 35.625rem; top: 35.75rem; }
+
+.hiw-clapper { position: absolute; left: 20.6rem; top: 6rem; width: 5rem; height: 4.86rem; rotate: -8.9deg; }
+
+/* tabs: grey pills joined by necks; the active one fills red with scroll */
+.hiw-tab + .hiw-tab { margin-left: 0.75rem; }
+.hiw-tab + .hiw-tab::before { content: ""; position: absolute; right: 100%; top: 50%; width: 1.25rem; height: 1.5rem; margin: -0.75rem -0.25rem 0 0; background: url("../assets/figma/hiw-tab-neck.svg") center / 100% 100%; rotate: 180deg; }
+.hiw-tab { --p: 0; border: 0; cursor: pointer; text-align: left; }
+.hiw-tab > * { position: relative; z-index: 1; }
+.hiw-tab > .hiw-tab__fill { position: absolute; z-index: 0; left: 0; top: 0; bottom: 0; width: calc(var(--p) * 100%); background: #f24219; border-radius: 62rem 0 0 62rem; }
+.hiw-tab.is-on .hiw-tab__num { background: #0a0a09; color: #faf6ee; }
+
+/* panels: stacked list in the Designer, one at a time when live */
+.is-js .hiw-steps__stage { height: 100vh; box-sizing: border-box; }
+.is-js .hiw-panels { position: relative; flex: 1; min-height: 0; }
+.is-js .hiw-panel { position: absolute; inset: 0; visibility: hidden; }
+.is-js .hiw-panel.is-on { visibility: visible; }
+.hiw-vis { position: absolute; left: 50%; top: 50%; width: 40rem; height: 30rem; transform: translate(-50%, -50%) scale(var(--fit, 1)); }
+.hiw-vis__in { position: absolute; inset: 0; }
+.hiw-vis img, .hiw-vis i { position: absolute; display: block; max-width: none; }
+.hiw-lb { position: absolute; left: var(--x); top: var(--y); white-space: nowrap; }
+.hiw-lb.is-mid { transform: translate(-50%, -50%); }
+.hiw-v1__liquid { left: 4.125rem; top: 4.75rem; width: 31.75rem; height: 18rem; }
+.hiw-v1__lasso { left: 8.4rem; top: 13.94rem; width: 23.19rem; height: 10.99rem; }
+.hiw-vis--2 { width: 45.25rem; height: 21rem; }
+.hiw-v2__idea { left: 16rem; top: 0; width: 15.125rem; height: 6.875rem; border-radius: 3.5rem; background: #faf6ee; }
+.hiw-v2__neck { left: 21.6rem; top: 4.89rem; width: 3.875rem; height: 5.94rem; }
+.hiw-v2__strip { left: 0; top: 9.3rem; width: 45.25rem; height: 11.71rem; border-radius: 0.32rem; background: repeating-linear-gradient(90deg, #0a0a09 0 1.92rem, transparent 1.92rem 2.5rem) 0.5rem 0.43rem / 100% 0.21rem no-repeat, repeating-linear-gradient(90deg, #0a0a09 0 1.92rem, transparent 1.92rem 2.5rem) 0.5rem 11.07rem / 100% 0.21rem no-repeat, #2f2f2e; }
+.hiw-v2__frame { left: calc(var(--x) / 16 * 1rem); top: 10.35rem; width: 14.375rem; height: 9.58rem; border-radius: 0.32rem; background: #0a0a09; }
+.hiw-v2__frame--on { background: #f24219; }
+.hiw-v2__clip { left: 13.72rem; top: 0.07rem; width: 4.56rem; height: 6.06rem; }
+.hiw-v3__accent { left: 26.66rem; top: 8.96rem; width: 13.21rem; height: 13.54rem; }
+.hiw-v3__chain { left: 0.125rem; top: 5.625rem; width: 32rem; height: 16.875rem; }
+.hiw-v4__burst { left: 34.16rem; top: -0.5rem; width: 8.27rem; height: 8.54rem; }
+.hiw-v4__tiers { left: 2.5rem; top: 3.75rem; width: 35rem; height: 22rem; }
+.hiw-v4__dots { left: 27.56rem; width: 7.125rem; height: 1.375rem; }
+.hiw-v4__dots--1 { top: 6.19rem; }
+.hiw-v4__dots--2 { top: 14.31rem; }
+.hiw-v4__dots--3 { top: 21.94rem; }
+.hiw-vis--5 { width: 34.69rem; height: 26rem; }
+.hiw-v5__bars { left: 4.8rem; top: 7.7rem; width: 18.19rem; height: 12.125rem; }
+.hiw-v5__accent { left: 25.5rem; top: 4.32rem; width: 4.44rem; height: 15.5rem; }
+.hiw-v5__base { left: 1.6rem; top: 20.25rem; width: 31.44rem; height: 3.47rem; border-radius: 2rem; background: #2f2f2e; }
+
+/* chart */
+.hiw-chart { position: relative; width: 62.5rem; height: 33.75rem; font: 500 0.75rem/1.3 "JetBrains Mono", monospace; letter-spacing: 0.02em; color: #98938b; text-transform: uppercase; }
+.hiw-chart > * { position: absolute; display: block; max-width: none; }
+.hiw-c-grid { border-top: 1px dashed #545453; }
+.hiw-c-y { left: 0; }
+.hiw-c-m { top: 32.25rem; transform: translateX(-50%); }
+.hiw-c-sprint { border-radius: 62rem; background: rgba(250, 246, 238, 0.14); }
+.hiw-c-stack { display: flex !important; flex-direction: column; }
+.hiw-c-tier { display: block; border-radius: 62rem; background: repeating-linear-gradient(90deg, transparent 0 0.25rem, rgba(10, 10, 9, 0.14) 0.25rem calc(0.25rem + 1px), transparent calc(0.25rem + 1px) 0.3125rem), #f24219; }
+.hiw-c-tier--2 { opacity: 0.7; }
+.hiw-c-tier--3 { opacity: 0.4; }
+.hiw-c-trend svg { width: 100%; height: 100%; overflow: visible; }
+.hiw-c-tag { padding: 0.375rem 0.625rem; border-radius: 62rem; background: #2f2f2e; color: #b8b3a9; font-size: 0.875rem; white-space: nowrap; }
+.hiw-c-tag--on { background: #f24219; color: #0a0a09; }
+.hiw-wave { position: absolute; left: 16.25rem; top: 8.06rem; width: 27.44rem; height: 1.94rem; pointer-events: none; }
+
+/* cards joined by a liquid neck */
+.hiw-joined > * + * { position: relative; margin-top: 1.25rem; }
+.hiw-joined > * + *::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1.25rem; height: 3.75rem; margin: 0 0 -1.25rem -0.625rem; background: url("../assets/figma/hiw-neck-down.svg") center / 100% 100%; rotate: 90deg; }
+.hiw-joined > * { overflow: visible; }
+
+.hiw-opt { cursor: pointer; background: transparent; }
+.hiw-opt.is-on { background: #f24219; border-color: #f24219; color: #0a0a09; }
+.hiw-pound { display: inline-block; width: 0.59em; height: 0.69em; margin: 0 -0.02em; vertical-align: -0.02em; rotate: -9deg; }
+.hiw-next { display: block; width: 1.25rem; height: 1.25rem; flex: none; }
+
+.hiw-crossout { position: absolute; left: 1.25rem; top: 16.06rem; width: 30.125rem; height: 4.75rem; pointer-events: none; }
+.hiw-loopline { position: absolute; left: -16.2rem; top: 22.44rem; width: 66.06rem; height: 59.2rem; pointer-events: none; }
+.hiw-loopline__in { position: absolute; left: 1.35rem; top: 16.6rem; width: 64.7rem; height: 28.5rem; rotate: 37.56deg; }
+.hiw-loopline__in svg { width: 100%; height: 100%; overflow: visible; }
+.hiw-card-icon { display: block; width: 3.94rem; height: 3.5rem; }
+.hiw-holes { display: flex; justify-content: space-between; padding: 0.75rem 1rem; background: #e2360e; }
+.hiw-holes i { width: 0.625rem; height: 0.25rem; border-radius: 0.125rem; background: #f45e3c; }
+
+.hiw-ticks { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; }
+.hiw-ticks i { width: 1px; height: 0.375rem; background: #787878; }
+.hiw-ticks i:nth-child(7n + 1) { height: 0.625rem; }
+.hiw-icon { display: block; max-width: none; }
+.hiw-icon--pin { width: 2.52rem; height: 3.79rem; }
+.hiw-icon--pencil { width: 3.42rem; height: 2.98rem; }
+.hiw-icon--paperclip { width: 2.48rem; height: 3.28rem; }
+.hiw-icon--camera { width: 3.76rem; height: 3.7rem; }
+.hiw-icon--eyes { width: 3.59rem; height: 3.35rem; }
+.hiw-icon--finger { width: 4.28rem; height: 2.57rem; }
+.hiw-icon--question { width: 2.45rem; height: 3.81rem; }
+.hiw-cta-marker { position: absolute; left: 22.8rem; top: 13.2rem; width: 17.2rem; height: 2.32rem; rotate: -1.3deg; pointer-events: none; }

@@ -1,0 +1,25 @@
+// graphics and repeated marks for the How it works page
+export default {
+ "hiw-reel": "<div class=\"hiw-reel\" aria-hidden=\"true\"><img class=\"hiw-reel__body\" src=\"{{base}}assets/figma/hiw-reel-body.svg\" alt=\"\"><img class=\"hiw-reel__ruler\" src=\"{{base}}assets/figma/hiw-reel-ruler.svg\" alt=\"\"><img class=\"hiw-reel__spokes\" src=\"{{base}}assets/figma/hiw-reel-spokes.svg\" alt=\"\"><img class=\"hiw-reel__hole hiw-reel__hole--l\" src=\"{{base}}assets/figma/hiw-reel-hole.svg\" alt=\"\"><img class=\"hiw-reel__hole hiw-reel__hole--r\" src=\"{{base}}assets/figma/hiw-reel-hole.svg\" alt=\"\"><img class=\"hiw-reel__hole hiw-reel__hole--on\" src=\"{{base}}assets/figma/hiw-reel-hole-active.svg\" alt=\"\"></div>",
+ "hiw-clapper": "<img class=\"hiw-clapper\" src=\"{{base}}assets/figma/hiw-clapper.svg\" alt=\"\">",
+ "hiw-v1": "<img class=\"hiw-v1__liquid\" src=\"{{base}}assets/figma/hiw-v1-liquid.svg\" alt=\"\"><img class=\"hiw-v1__lasso\" src=\"{{base}}assets/figma/hiw-lasso.svg\" alt=\"\">",
+ "hiw-v2": "<i class=\"hiw-v2__idea\"></i><img class=\"hiw-v2__neck\" src=\"{{base}}assets/figma/hiw-v2-neck.svg\" alt=\"\"><i class=\"hiw-v2__strip\"></i><i class=\"hiw-v2__frame\" style=\"--x:8\"></i><i class=\"hiw-v2__frame\" style=\"--x:247\"></i><i class=\"hiw-v2__frame hiw-v2__frame--on\" style=\"--x:486\"></i><img class=\"hiw-v2__clip\" src=\"{{base}}assets/figma/hiw-v2-paperclip.svg\" alt=\"\">",
+ "hiw-v3": "<img class=\"hiw-v3__accent\" src=\"{{base}}assets/figma/hiw-v3-accent.svg\" alt=\"\"><img class=\"hiw-v3__chain\" src=\"{{base}}assets/figma/hiw-v3-chain.svg\" alt=\"\">",
+ "hiw-v4": "<img class=\"hiw-v4__burst\" src=\"{{base}}assets/figma/hiw-v4-burst.svg\" alt=\"\"><img class=\"hiw-v4__tiers\" src=\"{{base}}assets/figma/hiw-v4-tiers.svg\" alt=\"\"><img class=\"hiw-v4__dots hiw-v4__dots--1\" src=\"{{base}}assets/figma/hiw-v4-strong.svg\" alt=\"\"><img class=\"hiw-v4__dots hiw-v4__dots--2\" src=\"{{base}}assets/figma/hiw-v4-warm.svg\" alt=\"\"><img class=\"hiw-v4__dots hiw-v4__dots--3\" src=\"{{base}}assets/figma/hiw-v4-light.svg\" alt=\"\">",
+ "hiw-v5": "<img class=\"hiw-v5__bars\" src=\"{{base}}assets/figma/hiw-v5-bars.svg\" alt=\"\"><img class=\"hiw-v5__accent\" src=\"{{base}}assets/figma/hiw-v5-accent.svg\" alt=\"\"><i class=\"hiw-v5__base\"></i>",
+ "hiw-wave": "<img class=\"hiw-wave\" src=\"{{base}}assets/figma/hiw-wave.svg\" alt=\"\">",
+ "hiw-pound": "<img class=\"hiw-pound\" src=\"{{base}}assets/figma/hiw-pound.svg\" alt=\"e\">",
+ "hiw-crossout": "<img class=\"hiw-crossout\" src=\"{{base}}assets/figma/hiw-crossout.svg\" alt=\"\">",
+ "hiw-card-icon": "<img class=\"hiw-card-icon\" src=\"{{base}}assets/figma/hiw-card-icon.svg\" alt=\"\">",
+ "hiw-holes": "<div class=\"hiw-holes\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>",
+ "hiw-ticks": "<div class=\"hiw-ticks\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>",
+ "hiw-next": "<img class=\"hiw-next\" src=\"{{base}}assets/figma/hiw-next.svg\" alt=\"\">",
+ "hiw-cta-marker": "<img class=\"hiw-cta-marker\" src=\"{{base}}assets/figma/hiw-cta-marker.svg\" alt=\"\">",
+ "hiw-i-pin": "<img class=\"hiw-icon hiw-icon--pin\" src=\"{{base}}assets/figma/hiw-pin.svg\" alt=\"\">",
+ "hiw-i-pencil": "<img class=\"hiw-icon hiw-icon--pencil\" src=\"{{base}}assets/figma/hiw-pencil.svg\" alt=\"\">",
+ "hiw-i-paperclip": "<img class=\"hiw-icon hiw-icon--paperclip\" src=\"{{base}}assets/figma/hiw-paperclip.svg\" alt=\"\">",
+ "hiw-i-camera": "<img class=\"hiw-icon hiw-icon--camera\" src=\"{{base}}assets/figma/hiw-camera.svg\" alt=\"\">",
+ "hiw-i-eyes": "<img class=\"hiw-icon hiw-icon--eyes\" src=\"{{base}}assets/figma/hiw-eyes.svg\" alt=\"\">",
+ "hiw-i-finger": "<img class=\"hiw-icon hiw-icon--finger\" src=\"{{base}}assets/figma/hiw-finger.svg\" alt=\"\">",
+ "hiw-i-question": "<img class=\"hiw-icon hiw-icon--question\" src=\"{{base}}assets/figma/hiw-question.svg\" alt=\"\">"
+};
