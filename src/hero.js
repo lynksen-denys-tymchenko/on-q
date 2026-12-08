@@ -19,7 +19,7 @@ async function inlineSvgs() {
   const els = [...document.querySelectorAll("[data-svg]")];
   await Promise.all(els.map(async (el) => {
     try {
-      const res = await fetch(el.dataset.svg);
+      const res = await fetch(new URL("../" + el.dataset.svg, import.meta.url));
       el.innerHTML = await res.text();
       const svg = el.querySelector("svg");
       if (!svg) return;

@@ -39,7 +39,7 @@ document.body.insertAdjacentHTML("afterbegin", `
   </svg>
 <svg class="rb-ropes" id="ropes" aria-hidden="true"><path id="rope12" class="rb-rope" d=""/><path id="rope23" class="rb-rope" d=""/><path id="rope3d" class="rb-rope" d=""/></svg>
 <canvas id="gl" aria-hidden="true"></canvas>
-<svg class="rb-board" id="board" aria-hidden="true"></svg>
+<svg class="rb-board" id="board" aria-hidden="true">${`<image class="pin" href="${url("../assets/svg/icon-paperclip.svg")}" width="44" height="59"/>`.repeat(3)}</svg>
 <div class="guides" aria-hidden="true"><span></span><span></span><span></span></div>
 <div class="guides-mid" aria-hidden="true"><span></span></div>
 <div class="fade" id="fade" aria-hidden="true"></div>
