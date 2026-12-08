@@ -9,6 +9,12 @@ Webflow holds the content (text, links, images, class names). This repo holds th
    - Home page settings, footer code: `.../on-q@COMMIT/src/boot.js`
    - The HTML embed at the top of `page-wrapper`: `scene.css` and `sections.css`
 
+## Inner pages
+
+- `src/page.js` loads shared effects; `hiw.js`, `hiw.css`, `hiw-decor.js` belong to `/how-it-works`.
+- That page has its own commit id in its footer code and stylesheet embed.
+- Its calculator figures (£8,500 base, £1,250 per extra profile) and chart data are in `hiw.js`.
+
 ## Files
 
 - `src/boot.js` loads everything and injects decorative markup (`decor.js`).

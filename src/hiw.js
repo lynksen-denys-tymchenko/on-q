@@ -120,5 +120,5 @@ if (need && !REDUCED) {
   const view = need.querySelector(".hiw-need__view");
   const row = need.querySelector(".hiw-need__row");
   const distance = () => Math.max(0, row.scrollWidth - view.clientWidth);
-  gsap.to(row, { x: () => -distance(), ease: "none", scrollTrigger: { trigger: need, start: () => (need.offsetHeight > innerHeight ? "bottom bottom" : "top top"), end: () => "+=" + distance(), pin: true, scrub: true, invalidateOnRefresh: true } });
+  gsap.to(row, { x: () => -distance(), ease: "none", scrollTrigger: { trigger: need, start: () => (need.offsetHeight > innerHeight ? "center center" : "top top"), end: () => "+=" + distance(), pin: true, scrub: true, invalidateOnRefresh: true } });
 } else if (need) need.querySelector(".hiw-need__view").style.overflowX = "auto";

@@ -98,3 +98,6 @@
 .hiw-icon--finger { width: 4.28rem; height: 2.57rem; }
 .hiw-icon--question { width: 2.45rem; height: 3.81rem; }
 .hiw-cta-marker { position: absolute; left: 22.8rem; top: 13.2rem; width: 17.2rem; height: 2.32rem; rotate: -1.3deg; pointer-events: none; }
+
+/* same grain strength as the home page */
+.grain { opacity: 0.12; background-size: 152px 152px; animation: grain 0.75s steps(6) infinite; }

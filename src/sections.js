@@ -3460,7 +3460,8 @@ function prepPage() {
     });
     const g = titleGroup(lines);
     titleSet(g, false);
-    replayable(title, "top 85%", () => titleIn(g), () => titleSet(g, false));
+    // once only: a title inside a pinned section would otherwise be reset while still on screen
+    ScrollTrigger.create({ trigger: title, start: "top 85%", once: true, onEnter: () => titleIn(g) });
   });
   document.querySelectorAll('[data-boil="always"]').forEach((el) => boil(el, true));
 }
@@ -3479,7 +3480,7 @@ async function init() {
   buildDry();
   applyIconWarp();
   // a section that is missing or renamed in Webflow must not take the others down
-  [prepHero, prepStatement, prepStats, prepScribbles, buildLogos, prepLogosEntry, prepFilm, prepBlinks, prepGap, prepLoop, prepWork, prepOne, prepServices, prepGuarantee, prepFooter, prepPage, prepGuides, prepNav, prepCursor, prepDoodles, buildCarPath].forEach((fn) => { try { fn(); } catch (e) { console.warn("ON-Q " + fn.name + " skipped:", e.message); } });
+  [prepHero, prepStatement, prepStats, prepScribbles, buildLogos, prepLogosEntry, prepFilm, prepBlinks, prepGap, prepLoop, prepWork, prepOne, prepServices, prepGuarantee, prepFooter, prepPage, prepGuides, prepNav, prepCursor, prepDoodles, buildCarPath].forEach((fn) => { try { fn(); } catch (e) { console.debug("ON-Q " + fn.name + " skipped:", e.message); } });
   window.addEventListener("resize", () => { clearTimeout(buildCarPath._t); buildCarPath._t = setTimeout(buildCarPath, 200); });
   const setLine = () => document.documentElement.style.setProperty("--car-line", `${opt("carLine")}px`);
   setLine(); window.addEventListener("onq:carline", setLine); window.addEventListener("onq:param", setLine);
