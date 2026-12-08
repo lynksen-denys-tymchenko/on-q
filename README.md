@@ -1,12 +1,22 @@
-# ON-Q: hero and film spiral
+# ON-Q landing page code
 
-Code the Webflow page loads. The page itself holds the editable hero text.
+Webflow holds the content (text, links, images, class names). This repo holds the animations, section styles and graphics.
 
-Page footer code in Webflow (pin a commit so jsDelivr never serves a stale copy):
+## Releasing a code change
 
-    <script type="module" src="https://cdn.jsdelivr.net/gh/lynksen-denys-tymchenko/on-q@COMMIT/src/boot.js"></script>
+1. Commit and push.
+2. In Webflow, replace the commit id in **both** places, then publish:
+   - Home page settings, footer code: `.../on-q@COMMIT/src/boot.js`
+   - The HTML embed at the top of `page-wrapper`: `scene.css` and `sections.css`
 
-Required in Webflow:
+## Files
 
-- Custom fonts named `Thunder` and `Switzer` (not stored here).
-- `<section id="hero" class="hero">` with the classes used in `preview.html`.
+- `src/boot.js` loads everything and injects decorative markup (`decor.js`).
+- `src/main.js`, `src/ribbon.js`: the 3D film. `src/sections.js`: all section animations.
+- `preview.html`: local stand-in for the Webflow page. Fonts are not stored here; they are uploaded to Webflow.
+
+## Editing in Webflow
+
+- Keep class names and IDs: the animations find elements by them.
+- `data-svg`, `data-decor`, `data-vars` and `data-fallback` attributes are read by the code.
+- An image with no asset chosen shows the file named in `data-fallback`. Choose an asset to replace it.
